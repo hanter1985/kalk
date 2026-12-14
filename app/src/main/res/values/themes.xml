@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Mebelshik" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#171c20</item>
+        <item name="android:navigationBarColor">#101517</item>
+        <item name="android:windowBackground">#101517</item>
+        <item name="android:colorPrimary">#b8ef43</item>
+    </style>
+</resources>
