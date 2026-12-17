@@ -1,18 +1,746 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171c20"><meta name="description" content="Мебельный калькулятор и помощник"><link rel="manifest" href="manifest.webmanifest"><title>Мебельщик — Lime Workshop</title><style>
-:root{--lime:#b8ef43;--dark:#171c20;--panel:#252d32;--line:#526047;--muted:#b5c0b7}*{box-sizing:border-box}body{margin:0;background:#101517;color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}.app{max-width:520px;margin:auto;min-height:100vh;padding:12px;background:radial-gradient(ellipse at 50% 20%,#344329 0,#171c20 55%,#101517 100%)}.brand{font-size:25px;font-weight:1000;letter-spacing:-1px}.lime{color:var(--lime)}.muted{color:var(--muted);font-size:12px}.hero{position:relative;display:flex;align-items:end;gap:10px;min-height:220px;border:2px solid #718a36;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,#172018,#303d2b);box-shadow:0 0 18px #9dd52c55}.hero img{width:53%;height:220px;object-fit:cover;object-position:center 22%;mask-image:linear-gradient(90deg,#000 78%,transparent)}.heroText{padding:10px 8px 18px 0;flex:1}.wood{background:linear-gradient(#f7d58a,#b9823c);color:#17120c;padding:10px;border-radius:12px;text-align:center;font-weight:1000;font-size:19px;box-shadow:inset 0 2px 4px #fff8,0 3px 0 #75502b}.tagline{font-weight:800;font-style:italic;color:white;margin-top:12px}.mascot{font-size:48px;filter:drop-shadow(0 3px 3px #000)}.mode,.nav,.grid{display:grid;gap:8px}.mode{grid-template-columns:1fr 1fr;margin:10px 0}.btn{border:1px solid #68766b;border-radius:13px;padding:12px;background:linear-gradient(145deg,#465056,#242c30);color:white;font-weight:800;box-shadow:0 3px 0 #0b1012;cursor:pointer}.btn.active,.btn.limebtn{background:linear-gradient(#d5ff6c,#9bd52b);color:#17200b;border-color:#e4ff9d}.nav{grid-template-columns:repeat(4,1fr);margin:10px 0}.nav button{font-size:12px;min-height:72px}.nav b{display:block;font-size:25px;margin-bottom:3px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}.tile{background:linear-gradient(145deg,#424c50,#20272b);border:2px solid #758a3d;border-radius:17px;padding:13px;box-shadow:0 3px 0 #090d0e,0 0 9px #b8ef4340;min-height:105px}.tile h3{margin:0 0 7px;font-size:15px}.tile p{margin:3px 0;font-size:12px;color:#d4ded5}.tile .ico{font-size:27px}.wide{grid-column:1/-1}.screen{display:none;margin-top:12px}.screen.show{display:block}.panel{background:#242d31;border:1px solid #536047;border-radius:16px;padding:13px;margin:9px 0}.display{background:#101618;border:1px solid #607347;border-radius:15px;padding:15px;text-align:right;min-height:88px}.display strong{font-size:34px;color:var(--lime);overflow-wrap:anywhere}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.key{min-height:55px;border-radius:13px;background:linear-gradient(145deg,#505a60,#252d31);border:1px solid #69766d;color:white;font-size:22px;font-weight:800;box-shadow:0 3px 0 #090d0f}.key.op{background:linear-gradient(#d3ff6a,#96cd28);color:#17200b}.field{width:100%;padding:11px;background:#111719;color:white;border:1px solid #59684c;border-radius:9px;margin:5px 0 10px}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.action{padding:10px;border-radius:10px;border:1px solid #657a40;background:#35452a;color:#e3ffad;font-weight:700}.chatline{padding:10px;background:#35432b;border-radius:12px;margin:8px 0;font-size:13px}.listitem{padding:10px;border-bottom:1px solid #455047}.small{font-size:11px;color:#aab5ae}.footer{margin:15px 0 5px;padding:13px;text-align:center;background:linear-gradient(#e4bd76,#9c6c32);color:#211708;border-radius:12px;font-weight:900;font-style:italic}.hidden{display:none!important}button:active{transform:scale(.96)}@media(min-width:520px){.app{margin:16px auto;border:1px solid #39452f;border-radius:22px}.hero img{height:250px}.hero{min-height:250px}}
-</style></head><body><main class="app">
-<header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px"><div><div class="lime" style="font-size:11px;font-weight:900;letter-spacing:3px">LIME WORKSHOP</div><div class="brand">МЕБЕЛЬЩИК<span class="lime">.</span></div><div class="muted">Калькулятор и помощник</div></div><div class="mascot">👑</div></header>
-<section class="hero"><img src="assets/master.webp" alt="Мебельщик"><div class="heroText"><div class="wood">МЕБЕЛЬЩИК<br><small>Калькулятор и помощник</small></div><div class="tagline">Всё рассчитаем!<br><span class="lime">Без косяков!</span></div><div class="muted" style="margin-top:8px">Работаем с умом!</div></div></section>
-<div class="mode"><button class="btn active" id="normalMode">⌂ Обычный режим</button><button class="btn" id="proMode">⚙ Профессиональный</button></div>
-<nav class="nav"><button class="btn active" data-go="calc"><b>▦</b>Калькулятор</button><button class="btn" data-go="catalog"><b>🧰</b>Фурнитура</button><button class="btn" data-go="templates"><b>📁</b>Мои шаблоны</button><button class="btn" data-go="assistant"><b>📎</b>Скрепка</button></nav>
-<section id="home" class="tiles"><div class="tile" data-open="calc"><div class="ico">🏠</div><h3>Мебельные расчёты</h3><p>Площадь · кромка · периметр · вес</p></div><div class="tile" data-open="catalog"><div class="ico">🔎</div><h3>Справочник присадки</h3><p>BLUM · МАКМАРТ · инструкции</p></div><div class="tile" data-open="print"><div class="ico">🖨️</div><h3>Чертежи и печать</h3><p>PDF · A4 · поделиться</p></div><div class="tile" data-open="history"><div class="ico">🕘</div><h3>История расчётов</h3><p>Последние вычисления</p></div><div class="tile wide" data-open="assistant"><div style="display:flex;align-items:center;gap:12px"><div class="mascot">📎</div><div><h3>Скрепка — ИИ-помощник</h3><p>Задай вопрос, найди схему или попроси совет.</p></div></div></div></section>
-<section id="calc" class="screen show"><div class="display"><div class="small" id="expr">ГОТОВ К РАБОТЕ</div><strong id="out">0</strong></div><div class="keys" id="keys"><button class="key" data-k="AC">AC</button><button class="key" data-k="DEL">⌫</button><button class="key" data-k="%">%</button><button class="key op" data-k="/">÷</button><button class="key" data-k="7">7</button><button class="key" data-k="8">8</button><button class="key" data-k="9">9</button><button class="key op" data-k="*">×</button><button class="key" data-k="4">4</button><button class="key" data-k="5">5</button><button class="key" data-k="6">6</button><button class="key op" data-k="-">−</button><button class="key" data-k="1">1</button><button class="key" data-k="2">2</button><button class="key" data-k="3">3</button><button class="key op" data-k="+">+</button><button class="key" data-k="00">00</button><button class="key" data-k="0">0</button><button class="key" data-k=".">.</button><button class="key op" data-k="=">=</button></div><div id="protools" class="hidden"><h3 class="lime">Профессиональные расчёты</h3><div class="row"><button class="action" data-calc="area">Площадь</button><button class="action" data-calc="edge">Кромка</button></div><div class="row"><button class="action" data-calc="perimeter">Периметр</button><button class="action" data-calc="weight">Вес ЛДСП</button></div><div class="panel" id="calcform"><label class="small">Длина, мм</label><input class="field" id="w" type="number" value="800"><label class="small">Ширина, мм</label><input class="field" id="h" type="number" value="400"><label class="small">Количество деталей</label><input class="field" id="qty" type="number" value="1"><label class="small">Толщина, мм (для веса)</label><input class="field" id="thick" type="number" value="16"><button class="btn limebtn" id="runCalc">Рассчитать</button><h3 class="lime" id="calcResult"></h3></div></div></section>
-<section id="catalog" class="screen"><h2 class="lime">Справочник присадки</h2><input class="field" id="search" placeholder="Артикул, название, серия..."><div class="row"><button class="btn" data-brand="BLUM">BLUM</button><button class="btn" data-brand="МАКМАРТ">МАКМАРТ</button></div><div class="panel"><label class="small">Категория</label><select class="field" id="cat"><option>Петли</option><option>Подъёмники</option><option>Направляющие</option><option>Ящики</option><option>Крепёж</option><option>Системы выдвижения</option></select><p class="muted" id="catdesc">Ищи оригинальные инструкции и схемы по артикулу.</p><button class="btn limebtn" id="official">Открыть официальный каталог ↗</button><p class="small">Технические размеры должны соответствовать конкретному артикулу. Справочник не подставляет неподтверждённые размеры.</p><a id="blumdoc" href="https://www.blum.com/file/kla0031-ma-641-bru_ma_dok_bau?country=kz&language=ru" target="_blank" style="color:var(--lime)">Открыть документ BLUM, который ты прислал ↗</a></div></section>
-<section id="templates" class="screen"><h2 class="lime">Мои шаблоны</h2><div class="panel"><input class="field" id="tname" placeholder="Название шаблона"><textarea class="field" id="tdesc" rows="3" placeholder="Артикул, размеры, описание..."></textarea><button class="btn limebtn" id="saveTemplate">＋ Сохранить шаблон</button></div><div id="templateList"></div></section>
-<section id="assistant" class="screen"><h2 class="lime">📎 Скрепка на связи</h2><div class="panel"><div class="chatline">Привет! Я Скрепка. Могу помогать с расчётами, фурнитурой и чертежами. Напиши, что нужно сделать.</div><div id="chat"></div><input class="field" id="question" placeholder="Например: как рассчитать шкаф?"><button class="btn limebtn" id="ask">Отправить</button><p class="small">В этой сборке чат демонстрационный. Для реальных ответов ИИ понадобится подключить серверный API и ключ доступа.</p></div></section>
-<section id="print" class="screen"><h2 class="lime">Чертежи и печать</h2><div class="panel"><h3>AiYin A40 · A4</h3><p class="muted">Подготовь лист для печати или поделись расчётом. На Android документ можно передать в AiYin через системное меню.</p><label class="small">Название чертежа</label><input class="field" id="pname" value="Чертёж мебельной детали"><label class="small">Описание и размеры</label><textarea class="field" id="pdesc" rows="5" placeholder="Например: боковина 800 × 400 мм, ЛДСП 16 мм"></textarea><button class="btn limebtn" id="printBtn">🖨️ Печать / сохранить PDF</button><button class="btn" id="shareBtn" style="margin-top:8px;width:100%">↗ Поделиться текстом</button><p class="small">Масштаб 1:1 будет доступен только для подготовленных векторных чертежей с проверенным размером страницы.</p></div></section>
-<section id="history" class="screen"><h2 class="lime">История расчётов</h2><div id="historyList" class="panel muted">История пока пуста.</div><button class="action" id="clearHistory">Очистить историю</button></section>
-<div class="footer">Мебельный калькулятор для настоящих мастеров! 👑</div><div class="muted" style="text-align:center">LIME WORKSHOP · Android / PWA</div>
-</main><audio id="wow" src="assets/wow.mp3" preload="auto"></audio><script>
-(()=>{let expr='',mode='normal',brand='BLUM',kind='area';const $=id=>document.getElementById(id);let history=JSON.parse(localStorage.getItem('mw_hist')||'[]'),templates=JSON.parse(localStorage.getItem('mw_tpl')||'[]');function go(id){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('show',x.id===id));document.querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('active',x.dataset.go===id));$('home').style.display=id==='calc'?'grid':'none';if(id==='templates')renderTemplates();if(id==='history')renderHistory();}document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go(b.dataset.open));$('normalMode').onclick=()=>{mode='normal';$('normalMode').classList.add('active');$('proMode').classList.remove('active');$('protools').classList.add('hidden')};$('proMode').onclick=()=>{mode='pro';$('proMode').classList.add('active');$('normalMode').classList.remove('active');$('protools').classList.remove('hidden');go('calc')};function render(){ $('out').textContent=expr||'0';$('expr').textContent=expr||'ГОТОВ К РАБОТЕ'}document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{let k=b.dataset.k;if(k==='AC')expr='';else if(k==='DEL')expr=expr.slice(0,-1);else if(k==='='){try{if(!/^[0-9+\-*/%.() ]+$/.test(expr))throw 0;let v=Function('"use strict";return ('+expr+')')();if(!Number.isFinite(v))throw 0;history.unshift(expr+' = '+v);history=history.slice(0,100);localStorage.setItem('mw_hist',JSON.stringify(history));$('expr').textContent=expr+' =';expr=String(Number(v.toFixed(7)));$('out').textContent=Number(v).toLocaleString('ru-RU');$('wow').currentTime=0;$('wow').play().catch(()=>{});return}catch(e){expr='';$('out').textContent='Ошибка';return}}else expr+=k;render()});document.querySelectorAll('[data-calc]').forEach(b=>b.onclick=()=>{kind=b.dataset.calc;$('calcResult').textContent='Режим: '+({area:'площадь',edge:'кромка по периметру',perimeter:'периметр',weight:'вес ЛДСП'}[kind])});$('runCalc').onclick=()=>{let w=+$('w').value,h=+$('h').value,q=+$('qty').value,t=+$('thick').value;let n=kind==='area'?w*h*q/1e6:kind==='edge'?2*(w+h)*q/1000:kind==='perimeter'?2*(w+h)/1000:w*h*t*q/1e6*650;let unit={area:'м²',edge:'пог. м',perimeter:'пог. м',weight:'кг'}[kind];$('calcResult').textContent=n.toLocaleString('ru-RU',{maximumFractionDigits:3})+' '+unit};document.querySelectorAll('[data-brand]').forEach(b=>b.onclick=()=>{brand=b.dataset.brand;$('catdesc').textContent='Выбран производитель: '+brand+'. Ищи документацию по точному артикулу.'});$('official').onclick=()=>window.open(brand==='BLUM'?'https://www.blum.com/':'https://www.makmart.ru/','_blank');$('cat').onchange=()=>{$('catdesc').textContent='Категория: '+$('cat').value+'. Для точной схемы укажи артикул изделия.'};$('search').oninput=()=>{$('catdesc').textContent='Поиск: '+$('search').value+' · выбран '+brand};$('saveTemplate').onclick=()=>{let n=$('tname').value.trim(),d=$('tdesc').value.trim();if(!n)return alert('Укажи название шаблона');templates.unshift({n,d});localStorage.setItem('mw_tpl',JSON.stringify(templates));$('tname').value='';$('tdesc').value='';renderTemplates()};function renderTemplates(){$('templateList').innerHTML='';if(!templates.length){$('templateList').textContent='Сохранённых шаблонов пока нет.';return}templates.forEach((t,i)=>{let el=document.createElement('div');el.className='panel';let h=document.createElement('b');h.textContent=t.n;let p=document.createElement('p');p.className='muted';p.textContent=t.d;let del=document.createElement('button');del.className='action';del.textContent='Удалить';del.onclick=()=>{templates.splice(i,1);localStorage.setItem('mw_tpl',JSON.stringify(templates));renderTemplates()};el.append(h,p,del);$('templateList').append(el)})}function renderHistory(){$('historyList').innerHTML=history.length?history.map(x=>'<div class="listitem"></div>').join(''):'История пока пуста.';[...$('historyList').children].forEach((el,i)=>el.textContent=history[i])}$('clearHistory').onclick=()=>{history=[];localStorage.setItem('mw_hist','[]');renderHistory()};$('ask').onclick=()=>{let q=$('question').value.trim();if(!q)return;let a=document.createElement('div');a.className='chatline';a.textContent='Ты: '+q;$('chat').append(a);let reply=document.createElement('div');reply.className='chatline';reply.textContent='Скрепка: интерфейс готов. Для ответа на этот вопрос в реальном времени подключим ИИ-сервис в следующей сборке.';$('chat').append(reply);$('question').value=''};function doc(){return '<!doctype html><html lang="ru"><meta charset="utf-8"><style>body{font-family:Arial;padding:18mm;color:#111}h1{font-size:20pt}pre{white-space:pre-wrap;font:14pt Arial;border:1px solid #777;padding:12px}footer{margin-top:25mm;font-size:9pt}</style><h1>'+esc($('pname').value)+'</h1><pre>'+esc($('pdesc').value)+'</pre><footer>МЕБЕЛЬЩИК · Lime Workshop · Формат A4</footer></html>'}function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}$('printBtn').onclick=()=>{if(window.MebelshikAndroid&&MebelshikAndroid.printHtml){MebelshikAndroid.printHtml(doc());return}let w=window.open('','_blank');if(!w)return alert('Разреши всплывающие окна для печати');w.document.write(doc());w.document.close();w.focus();setTimeout(()=>w.print(),400)};$('shareBtn').onclick=async()=>{let text=$('pname').value+'\n'+$('pdesc').value;if(window.MebelshikAndroid&&MebelshikAndroid.shareText){MebelshikAndroid.shareText($('pname').value,text);return}if(navigator.share){try{await navigator.share({title:$('pname').value,text})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('Текст скопирован')}};if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));})();
-</script></body></html>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#171c20">
+<meta name="description" content="Мебельщик — калькулятор и помощник для настоящих мастеров">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Мебельщик — Lime Workshop</title>
+<style>
+:root{
+  --lime:#b8ef43;
+  --lime-dark:#9bd52b;
+  --dark:#171c20;
+  --panel:#252d32;
+  --panel2:#1e2529;
+  --line:#526047;
+  --muted:#a8b5ab;
+  --danger:#ff6b6b;
+  --ok:#6bff9a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;background:#101517;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding:10px 12px 90px;background:radial-gradient(ellipse at 50% 0%,#2a3520 0%,#171c20 45%,#101517 100%)}
+
+/* Header */
+.hero{position:relative;display:flex;align-items:flex-end;gap:10px;min-height:200px;border:2px solid #6f8a35;border-radius:18px;overflow:hidden;background:linear-gradient(100deg,#172018,#2e3a28);box-shadow:0 0 20px #9dd52c40;margin-bottom:12px}
+.hero img{width:52%;height:200px;object-fit:cover;object-position:center 20%;mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.hero-text{padding:8px 10px 16px 0;flex:1}
+.brand{font-size:22px;font-weight:900;letter-spacing:-0.5px;line-height:1.1}
+.lime{color:var(--lime)}
+.tag{font-size:13px;font-weight:700;font-style:italic;margin-top:6px;opacity:.95}
+.mascot{font-size:42px;filter:drop-shadow(0 3px 4px #000);line-height:1}
+
+/* Mode switch */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.mode-btn{border:1.5px solid #5a6a5e;border-radius:14px;padding:13px 8px;background:linear-gradient(145deg,#3d474c,#232b2f);color:#fff;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 3px 0 #0b1012;transition:.15s}
+.mode-btn.active{background:linear-gradient(#d5ff6c,#9bd52b);color:#17200b;border-color:#e4ff9d;box-shadow:0 3px 0 #5a7a20}
+
+/* Navigation grid */
+.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.nav button{background:linear-gradient(145deg,#3a4449,#1f262a);border:1.5px solid #5a6a5e;border-radius:14px;padding:10px 4px;color:#fff;font-size:11px;font-weight:700;min-height:68px;cursor:pointer;box-shadow:0 2px 0 #0b1012}
+.nav button b{display:block;font-size:22px;margin-bottom:2px}
+.nav button.active{background:linear-gradient(#d5ff6c,#9bd52b);color:#17200b;border-color:#e4ff9d}
+
+/* Cards / tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tile{background:linear-gradient(145deg,#3a4449,#1f262a);border:2px solid #6a7f3a;border-radius:16px;padding:12px;box-shadow:0 3px 0 #090d0e,0 0 10px #b8ef4330;min-height:100px;cursor:pointer}
+.tile h3{margin:0 0 6px;font-size:14px}
+.tile p{margin:2px 0;font-size:12px;color:#c8d4c9}
+.tile .ico{font-size:26px}
+.wide{grid-column:1/-1}
+
+/* Screens */
+.screen{display:none;margin-top:8px;animation:fade .25s ease}
+.screen.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Calculator */
+.calc-display{background:#0d1214;border:2px solid #4a5a40;border-radius:14px;padding:14px 16px;text-align:right;font-size:32px;font-weight:800;letter-spacing:1px;margin-bottom:10px;min-height:60px;word-break:break-all;box-shadow:inset 0 2px 8px #0008}
+.calc-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.calc-btn{border:none;border-radius:14px;padding:16px 0;font-size:22px;font-weight:800;cursor:pointer;background:linear-gradient(145deg,#465056,#2a3236);color:#fff;box-shadow:0 3px 0 #0b1012;user-select:none}
+.calc-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #0b1012}
+.calc-btn.op{background:linear-gradient(145deg,#5a6a40,#3a4a28);color:var(--lime)}
+.calc-btn.eq{background:linear-gradient(#d5ff6c,#9bd52b);color:#17200b;grid-column:span 2}
+.calc-btn.fn{background:linear-gradient(145deg,#3a4a50,#222a2e);font-size:15px;color:#c8d4c9}
+.calc-btn.wide2{grid-column:span 2}
+
+/* Forms */
+.panel{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid #3a4a40}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1.5px solid #4a5a50;background:#151b1e;color:#fff;font-size:15px;margin-bottom:10px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer;background:linear-gradient(#d5ff6c,#9bd52b);color:#17200b;box-shadow:0 3px 0 #5a7a20}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #5a7a20}
+.btn.secondary{background:linear-gradient(145deg,#465056,#2a3236);color:#fff;box-shadow:0 3px 0 #0b1012}
+.btn.full{width:100%;margin-top:6px}
+.result{background:#0d1214;border-radius:12px;padding:12px;margin-top:8px;border:1px solid #3a4a40;font-size:15px;line-height:1.5}
+.result b{color:var(--lime)}
+
+/* Catalog */
+.cat-item{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:14px;padding:12px;margin-bottom:8px;border:1px solid #3a4a40;cursor:pointer;text-decoration:none;color:#fff}
+.cat-item:active{background:#2a3530}
+.cat-item .ico{font-size:28px;width:42px;text-align:center}
+.cat-item .info{flex:1}
+.cat-item .info b{display:block;font-size:14px}
+.cat-item .info span{font-size:12px;color:var(--muted)}
+.cat-item .arrow{color:var(--lime);font-size:18px}
+
+/* Bottom bar */
+.bottom{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);background:#151b1e;border-top:1px solid #2a3530;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:50}
+.bottom button{background:none;border:none;color:var(--muted);font-size:10px;font-weight:700;padding:6px 2px;cursor:pointer}
+.bottom button b{display:block;font-size:20px;margin-bottom:1px}
+.bottom button.active{color:var(--lime)}
+
+/* Chat / Clippy */
+.chat-box{background:#0d1214;border-radius:14px;padding:12px;min-height:180px;max-height:280px;overflow-y:auto;border:1px solid #3a4a40;margin-bottom:10px}
+.chatline{margin:8px 0;padding:8px 12px;border-radius:12px;font-size:14px;line-height:1.4;max-width:90%}
+.chatline.user{background:#2a3a28;margin-left:auto;text-align:right}
+.chatline.bot{background:#252d32;border:1px solid #3a4a40}
+.clippy{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.clippy .avatar{font-size:48px;filter:drop-shadow(0 2px 3px #000)}
+.clippy .bubble{background:#252d32;border:1.5px solid #6a7f3a;border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.4;flex:1}
+
+/* History & templates */
+.listitem{background:var(--panel);border-radius:12px;padding:11px 13px;margin-bottom:7px;border:1px solid #3a4a40;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.listitem .del{background:none;border:none;color:var(--danger);font-size:16px;cursor:pointer;padding:4px 8px}
+
+/* Tips */
+.tip{background:linear-gradient(90deg,#2a3520,#1e2529);border-left:3px solid var(--lime);padding:10px 12px;border-radius:0 10px 10px 0;font-size:13px;margin:10px 0;color:#d0dcd0}
+
+h2{font-size:18px;margin:0 0 12px;font-weight:800}
+.muted{color:var(--muted);font-size:12px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- HERO -->
+  <div class="hero">
+    <img src="assets/master.webp" alt="Мастер" onerror="this.style.display='none'">
+    <div class="hero-text">
+      <div class="brand">МЕБЕЛЬ<span class="lime">ЩИК</span></div>
+      <div class="tag">Калькулятор<br>и помощник</div>
+      <div class="mascot">📎</div>
+    </div>
+  </div>
+
+  <!-- MODE SWITCH -->
+  <div class="modes">
+    <button class="mode-btn active" id="modeNormal" onclick="setMode('normal')">🏠 Обычный режим</button>
+    <button class="mode-btn" id="modePro" onclick="setMode('pro')">⚙️ Профессиональный</button>
+  </div>
+
+  <!-- MAIN NAV (changes by mode) -->
+  <div class="nav" id="mainNav"></div>
+
+  <!-- ========== SCREENS ========== -->
+
+  <!-- HOME -->
+  <div class="screen show" id="screen-home">
+    <div class="tiles" id="homeTiles"></div>
+    <div class="tip" id="homeTip">💡 Совет дня: перед раскроем всегда проверяй направление текстуры — иначе «ВАУ» будет совсем другим.</div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div class="screen" id="screen-calc">
+    <h2>🧮 Калькулятор</h2>
+    <div class="calc-display" id="calcDisplay">0</div>
+    <div class="calc-grid">
+      <button class="calc-btn fn" onclick="calcClear()">C</button>
+      <button class="calc-btn fn" onclick="calcBack()">⌫</button>
+      <button class="calc-btn fn" onclick="calcPercent()">%</button>
+      <button class="calc-btn op" onclick="calcOp('/')">÷</button>
+      <button class="calc-btn" onclick="calcNum('7')">7</button>
+      <button class="calc-btn" onclick="calcNum('8')">8</button>
+      <button class="calc-btn" onclick="calcNum('9')">9</button>
+      <button class="calc-btn op" onclick="calcOp('*')">×</button>
+      <button class="calc-btn" onclick="calcNum('4')">4</button>
+      <button class="calc-btn" onclick="calcNum('5')">5</button>
+      <button class="calc-btn" onclick="calcNum('6')">6</button>
+      <button class="calc-btn op" onclick="calcOp('-')">−</button>
+      <button class="calc-btn" onclick="calcNum('1')">1</button>
+      <button class="calc-btn" onclick="calcNum('2')">2</button>
+      <button class="calc-btn" onclick="calcNum('3')">3</button>
+      <button class="calc-btn op" onclick="calcOp('+')">+</button>
+      <button class="calc-btn" onclick="calcNum('0')">0</button>
+      <button class="calc-btn" onclick="calcNum('.')">.</button>
+      <button class="calc-btn eq" onclick="calcEqual()">=</button>
+    </div>
+    <div class="tip" style="margin-top:14px">Звук «ВАУ» играет при нажатии «=». Можно выключить в настройках.</div>
+  </div>
+
+  <!-- FURNITURE CALCULATIONS -->
+  <div class="screen" id="screen-furniture">
+    <h2>📐 Мебельные расчёты</h2>
+    <div class="panel">
+      <label>Тип расчёта</label>
+      <select id="furnType" onchange="updateFurnForm()">
+        <option value="area">Площадь и периметр детали</option>
+        <option value="edge">Кромка (погонные метры)</option>
+        <option value="weight">Вес плиты / детали</option>
+        <option value="doors">Количество петель на фасад</option>
+        <option value="shelf">Нагрузка на полку (примерно)</option>
+      </select>
+      <div id="furnFields"></div>
+      <button class="btn full" onclick="calcFurniture()">Рассчитать</button>
+      <div class="result" id="furnResult" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- PRO TOOLS -->
+  <div class="screen" id="screen-pro">
+    <h2>⚙️ Профессиональные инструменты</h2>
+    <div class="tiles">
+      <div class="tile" onclick="showScreen('cut')">
+        <div class="ico">✂️</div>
+        <h3>Раскрой листа</h3>
+        <p>Простой расчёт количества деталей из листа</p>
+      </div>
+      <div class="tile" onclick="showScreen('drill')">
+        <div class="ico">🔩</div>
+        <h3>Присадки</h3>
+        <p>Разметка под петли, направляющие, конфирматы</p>
+      </div>
+      <div class="tile" onclick="showScreen('edge-pro')">
+        <div class="ico">📏</div>
+        <h3>Кромление PRO</h3>
+        <p>С учётом припусков и типа кромки</p>
+      </div>
+      <div class="tile" onclick="showScreen('cost')">
+        <div class="ico">💰</div>
+        <h3>Смета</h3>
+        <p>Быстрый подсчёт стоимости материалов</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUT -->
+  <div class="screen" id="screen-cut">
+    <h2>✂️ Раскрой листа</h2>
+    <div class="panel">
+      <div class="row">
+        <div><label>Ширина листа (мм)</label><input type="number" id="sheetW" value="2800"></div>
+        <div><label>Высота листа (мм)</label><input type="number" id="sheetH" value="2070"></div>
+      </div>
+      <div class="row">
+        <div><label>Ширина детали (мм)</label><input type="number" id="partW" value="600"></div>
+        <div><label>Высота детали (мм)</label><input type="number" id="partH" value="400"></div>
+      </div>
+      <label>Зазор / пропил (мм)</label>
+      <input type="number" id="kerf" value="4">
+      <button class="btn full" onclick="calcCut()">Посчитать раскрой</button>
+      <div class="result" id="cutResult" style="display:none"></div>
+    </div>
+    <div class="tip">Это упрощённый расчёт «в лоб». Для сложного раскроя используй специализированные программы.</div>
+  </div>
+
+  <!-- DRILL / PRISADKI -->
+  <div class="screen" id="screen-drill">
+    <h2>🔩 Присадки и разметка</h2>
+    <div class="panel">
+      <label>Что размечаем</label>
+      <select id="drillType">
+        <option value="hinge">Петли (стандарт 35 мм)</option>
+        <option value="slide">Направляющие ящиков</option>
+        <option value="confirm">Конфирматы / минификсы</option>
+        <option value="handle">Ручки</option>
+      </select>
+      <label>Высота / длина фасада или боковины (мм)</label>
+      <input type="number" id="drillLen" value="720">
+      <button class="btn full" onclick="calcDrill()">Получить разметку</button>
+      <div class="result" id="drillResult" style="display:none"></div>
+    </div>
+  </div>
+
+  <!-- CATALOG / REFERENCES -->
+  <div class="screen" id="screen-catalog">
+    <h2>📚 Справочник фурнитуры</h2>
+    <p class="muted" style="margin-bottom:12px">Прямые ссылки на официальные инструкции и каталоги</p>
+
+    <div class="cat-item" onclick="openLink('https://www.blum.com/ru/ru/')">
+      <div class="ico">🟠</div>
+      <div class="info"><b>BLUM — официальный сайт</b><span>Каталоги, видео, инструкции по монтажу</span></div>
+      <div class="arrow">→</div>
+    </div>
+    <div class="cat-item" onclick="openLink('https://www.blum.com/file/kla0031-ma-641-bru_ma_dok_bau?country=ru&language=ru')">
+      <div class="ico">📄</div>
+      <div class="info"><b>BLUM — документация по монтажу</b><span>Технические чертежи и схемы присадки</span></div>
+      <div class="arrow">→</div>
+    </div>
+    <div class="cat-item" onclick="openLink('https://www.blum.com/ru/ru/products/hinges/')">
+      <div class="ico">🔗</div>
+      <div class="info"><b>BLUM — петли</b><span>CLIP top, CLIP top BLUMOTION и др.</span></div>
+      <div class="arrow">→</div>
+    </div>
+    <div class="cat-item" onclick="openLink('https://www.blum.com/ru/ru/products/runners/')">
+      <div class="ico">📦</div>
+      <div class="info"><b>BLUM — направляющие</b><span>LEGRABOX, TANDEMBOX, MOVENTO</span></div>
+      <div class="arrow">→</div>
+    </div>
+    <div class="cat-item" onclick="openLink('https://www.makmart.ru/')">
+      <div class="ico">🔴</div>
+      <div class="info"><b>МАКМАРТ — каталог</b><span>Фурнитура, кромка, плиты, крепёж</span></div>
+      <div class="arrow">→</div>
+    </div>
+    <div class="cat-item" onclick="openLink('https://www.makmart.ru/catalog/furnitura/')">
+      <div class="ico">🛠️</div>
+      <div class="info"><b>МАКМАРТ — фурнитура</b><span>Петли, направляющие, опоры, ручки</span></div>
+      <div class="arrow">→</div>
+    </div>
+    <div class="cat-item" onclick="openLink('https://www.hettich.com/ru-ru')">
+      <div class="ico">⚙️</div>
+      <div class="info"><b>Hettich</b><span>Немецкая фурнитура, инструкции</span></div>
+      <div class="arrow">→</div>
+    </div>
+    <div class="cat-item" onclick="openLink('https://www.gtv.com.pl/ru/')">
+      <div class="ico">🇵🇱</div>
+      <div class="info"><b>GTV</b><span>Популярная польская фурнитура</span></div>
+      <div class="arrow">→</div>
+    </div>
+
+    <div class="tip">Совет: сохраняй нужные PDF из каталогов в «Мои шаблоны» или в память телефона — интернет на объекте бывает капризный.</div>
+  </div>
+
+  <!-- TEMPLATES -->
+  <div class="screen" id="screen-templates">
+    <h2>📁 Мои шаблоны</h2>
+    <div class="panel">
+      <label>Название шаблона</label>
+      <input type="text" id="tplName" placeholder="Например: Кухонный фасад 720">
+      <label>Описание / размеры</label>
+      <textarea id="tplDesc" rows="3" placeholder="720×596, петли 2 шт, ручка сверху..."></textarea>
+      <button class="btn full" onclick="saveTemplate()">Сохранить шаблон</button>
+    </div>
+    <div id="tplList"></div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="screen" id="screen-history">
+    <h2>🕒 История расчётов</h2>
+    <button class="btn secondary full" onclick="clearHistory()" style="margin-bottom:12px">Очистить историю</button>
+    <div id="histList"></div>
+  </div>
+
+  <!-- CLIPPY / AI -->
+  <div class="screen" id="screen-clippy">
+    <h2>📎 Скрепка — помощник</h2>
+    <div class="clippy">
+      <div class="avatar">📎</div>
+      <div class="bubble">Привет! Я Скрепка. Пока я работаю без интернета, но могу подсказать базовые вещи по мебели. Спроси что-нибудь!</div>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div style="display:flex;gap:8px">
+      <input type="text" id="chatInput" placeholder="Задай вопрос..." style="margin:0;flex:1" onkeydown="if(event.key==='Enter')askClippy()">
+      <button class="btn" onclick="askClippy()">→</button>
+    </div>
+    <div class="tip">В следующих версиях подключим нормальный ИИ. Пока — умные заготовки ответов.</div>
+  </div>
+
+  <!-- PRINT / SHARE -->
+  <div class="screen" id="screen-print">
+    <h2>🖨️ Чертежи и печать</h2>
+    <div class="panel">
+      <label>Название документа</label>
+      <input type="text" id="printTitle" value="Чертёж детали">
+      <label>Описание / размеры</label>
+      <textarea id="printBody" rows="5" placeholder="Деталь: 720 × 596 мм&#10;Материал: ЛДСП 16 мм&#10;Кромка: 0.4 мм&#10;Петли: 2 шт"></textarea>
+      <button class="btn full" onclick="doPrint()">🖨️ Печать A4</button>
+      <button class="btn secondary full" onclick="doShare()" style="margin-top:8px">📤 Поделиться</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="screen" id="screen-settings">
+    <h2>⚙️ Настройки</h2>
+    <div class="panel">
+      <label><input type="checkbox" id="soundOn" checked onchange="saveSettings()"> Звук «ВАУ» при нажатии =</label>
+      <label style="margin-top:12px"><input type="checkbox" id="tipsOn" checked onchange="saveSettings()"> Показывать советы</label>
+    </div>
+    <div class="panel">
+      <b>О приложении</b>
+      <p class="muted" style="margin-top:6px">Мебельщик v1.1 — Lime Workshop<br>Сделано для настоящих мастеров.<br>Без косяков. С умом. С юмором.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM BAR -->
+<div class="bottom">
+  <button class="active" onclick="showScreen('home')"><b>🏠</b>Главная</button>
+  <button onclick="showScreen('calc')"><b>🧮</b>Кальк</button>
+  <button onclick="showScreen('catalog')"><b>📚</b>Справоч</button>
+  <button onclick="showScreen('clippy')"><b>📎</b>Скрепка</button>
+</div>
+
+<audio id="wow" src="assets/wow.mp3" preload="auto"></audio>
+
+<script>
+/* ========== STATE ========== */
+let mode = 'normal'; // normal | pro
+let calcValue = '0';
+let calcPrev = null;
+let calcOperator = null;
+let calcFresh = true;
+let templates = JSON.parse(localStorage.getItem('mw_tpl') || '[]');
+let history = JSON.parse(localStorage.getItem('mw_hist') || '[]');
+let settings = JSON.parse(localStorage.getItem('mw_set') || '{"sound":true,"tips":true}');
+
+/* ========== HELPERS ========== */
+const $ = id => document.getElementById(id);
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('show'));
+  const el = $('screen-' + id);
+  if (el) el.classList.add('show');
+  // bottom bar active
+  document.querySelectorAll('.bottom button').forEach(b => b.classList.remove('active'));
+  // simple mapping
+  if (id === 'home') document.querySelector('.bottom button').classList.add('active');
+  renderNav();
+  if (id === 'templates') renderTemplates();
+  if (id === 'history') renderHistory();
+  if (id === 'furniture') updateFurnForm();
+}
+function openLink(url) {
+  window.open(url, '_blank');
+}
+function addHistory(text) {
+  history.unshift({t: text, d: new Date().toLocaleString('ru')});
+  if (history.length > 50) history.pop();
+  localStorage.setItem('mw_hist', JSON.stringify(history));
+}
+
+/* ========== MODE ========== */
+function setMode(m) {
+  mode = m;
+  $('modeNormal').classList.toggle('active', m === 'normal');
+  $('modePro').classList.toggle('active', m === 'pro');
+  renderNav();
+  renderHome();
+  showScreen('home');
+}
+function renderNav() {
+  const nav = $('mainNav');
+  if (mode === 'normal') {
+    nav.innerHTML = `
+      <button onclick="showScreen('calc')"><b>🧮</b>Калькулятор</button>
+      <button onclick="showScreen('furniture')"><b>📐</b>Расчёты</button>
+      <button onclick="showScreen('templates')"><b>📁</b>Шаблоны</button>
+      <button onclick="showScreen('clippy')"><b>📎</b>Скрепка</button>
+    `;
+  } else {
+    nav.innerHTML = `
+      <button onclick="showScreen('pro')"><b>⚙️</b>Инструменты</button>
+      <button onclick="showScreen('drill')"><b>🔩</b>Присадки</button>
+      <button onclick="showScreen('catalog')"><b>📚</b>Справочник</button>
+      <button onclick="showScreen('print')"><b>🖨️</b>Печать</button>
+    `;
+  }
+}
+function renderHome() {
+  const tiles = $('homeTiles');
+  if (mode === 'normal') {
+    tiles.innerHTML = `
+      <div class="tile" onclick="showScreen('calc')"><div class="ico">🧮</div><h3>Калькулятор</h3><p>Крупные кнопки + звук ВАУ</p></div>
+      <div class="tile" onclick="showScreen('furniture')"><div class="ico">📐</div><h3>Мебельные расчёты</h3><p>Площадь, кромка, вес, петли</p></div>
+      <div class="tile" onclick="showScreen('templates')"><div class="ico">📁</div><h3>Мои шаблоны</h3><p>Сохраняй типовые размеры</p></div>
+      <div class="tile" onclick="showScreen('history')"><div class="ico">🕒</div><h3>История</h3><p>Последние расчёты</p></div>
+      <div class="tile wide" onclick="showScreen('catalog')"><div class="ico">📚</div><h3>Справочник фурнитуры</h3><p>BLUM, МАКМАРТ, Hettich, GTV — инструкции и каталоги</p></div>
+    `;
+  } else {
+    tiles.innerHTML = `
+      <div class="tile" onclick="showScreen('cut')"><div class="ico">✂️</div><h3>Раскрой листа</h3><p>Сколько деталей влезет</p></div>
+      <div class="tile" onclick="showScreen('drill')"><div class="ico">🔩</div><h3>Присадки</h3><p>Разметка под петли и направляющие</p></div>
+      <div class="tile" onclick="showScreen('catalog')"><div class="ico">📚</div><h3>Справочники</h3><p>Официальные инструкции</p></div>
+      <div class="tile" onclick="showScreen('print')"><div class="ico">🖨️</div><h3>Печать и экспорт</h3><p>A4 через системный диалог</p></div>
+      <div class="tile wide" onclick="showScreen('pro')"><div class="ico">⚙️</div><h3>Все профессиональные инструменты</h3><p>Раскрой, присадки, кромление, смета</p></div>
+    `;
+  }
+}
+
+/* ========== CALCULATOR ========== */
+function updateCalcDisplay() {
+  $('calcDisplay').textContent = calcValue;
+}
+function calcNum(n) {
+  if (calcFresh) { calcValue = n === '.' ? '0.' : n; calcFresh = false; }
+  else {
+    if (n === '.' && calcValue.includes('.')) return;
+    if (calcValue === '0' && n !== '.') calcValue = n;
+    else calcValue += n;
+  }
+  updateCalcDisplay();
+}
+function calcOp(op) {
+  if (calcOperator && !calcFresh) calcEqual(true);
+  calcPrev = parseFloat(calcValue);
+  calcOperator = op;
+  calcFresh = true;
+}
+function calcEqual(silent) {
+  if (calcOperator === null) return;
+  const cur = parseFloat(calcValue);
+  let res = cur;
+  if (calcOperator === '+') res = calcPrev + cur;
+  if (calcOperator === '-') res = calcPrev - cur;
+  if (calcOperator === '*') res = calcPrev * cur;
+  if (calcOperator === '/') res = cur === 0 ? 'Ошибка' : calcPrev / cur;
+  calcValue = (typeof res === 'number') ? parseFloat(res.toFixed(6)).toString() : res;
+  calcOperator = null;
+  calcFresh = true;
+  updateCalcDisplay();
+  if (!silent && settings.sound) {
+    const a = $('wow');
+    a.currentTime = 0;
+    a.play().catch(()=>{});
+  }
+  if (!silent && typeof res === 'number') addHistory('Калькулятор: ' + res);
+}
+function calcClear() { calcValue = '0'; calcPrev = null; calcOperator = null; calcFresh = true; updateCalcDisplay(); }
+function calcBack() {
+  if (calcFresh) return;
+  calcValue = calcValue.length > 1 ? calcValue.slice(0,-1) : '0';
+  updateCalcDisplay();
+}
+function calcPercent() {
+  calcValue = (parseFloat(calcValue) / 100).toString();
+  updateCalcDisplay();
+}
+
+/* ========== FURNITURE ========== */
+function updateFurnForm() {
+  const t = $('furnType').value;
+  let html = '';
+  if (t === 'area') {
+    html = `<div class="row"><div><label>Ширина (мм)</label><input type="number" id="fW" value="600"></div>
+            <div><label>Высота (мм)</label><input type="number" id="fH" value="400"></div></div>`;
+  } else if (t === 'edge') {
+    html = `<div class="row"><div><label>Ширина (мм)</label><input type="number" id="fW" value="600"></div>
+            <div><label>Высота (мм)</label><input type="number" id="fH" value="400"></div></div>
+            <label>Какие стороны кромить</label>
+            <select id="fSides"><option value="4">Все 4 стороны</option><option value="2h">Только длинные</option><option value="2w">Только короткие</option></select>`;
+  } else if (t === 'weight') {
+    html = `<div class="row"><div><label>Ширина (мм)</label><input type="number" id="fW" value="2800"></div>
+            <div><label>Высота (мм)</label><input type="number" id="fH" value="2070"></div></div>
+            <label>Толщина (мм)</label><input type="number" id="fT" value="16">
+            <label>Плотность (кг/м³) — ЛДСП ≈ 650–750</label><input type="number" id="fD" value="700">`;
+  } else if (t === 'doors') {
+    html = `<label>Высота фасада (мм)</label><input type="number" id="fH" value="720">
+            <label>Тип петли</label><select id="fHinge"><option value="std">Стандарт (рекомендация производителя)</option></select>`;
+  } else if (t === 'shelf') {
+    html = `<div class="row"><div><label>Длина полки (мм)</label><input type="number" id="fW" value="800"></div>
+            <div><label>Толщина (мм)</label><input type="number" id="fT" value="16"></div></div>
+            <label>Материал</label><select id="fMat"><option value="ldsp">ЛДСП</option><option value="mdf">МДФ</option><option value="ply">Фанера</option></select>`;
+  }
+  $('furnFields').innerHTML = html;
+  $('furnResult').style.display = 'none';
+}
+function calcFurniture() {
+  const t = $('furnType').value;
+  let text = '';
+  if (t === 'area') {
+    const w = +$('fW').value/1000, h = +$('fH').value/1000;
+    const area = (w*h).toFixed(3);
+    const per = (2*(w+h)).toFixed(3);
+    text = `<b>Площадь:</b> ${area} м²<br><b>Периметр:</b> ${per} м`;
+  } else if (t === 'edge') {
+    const w = +$('fW').value/1000, h = +$('fH').value/1000;
+    const s = $('fSides').value;
+    let len = 0;
+    if (s==='4') len = 2*(w+h);
+    if (s==='2h') len = 2*h;
+    if (s==='2w') len = 2*w;
+    text = `<b>Кромка:</b> ${len.toFixed(2)} пог. м`;
+  } else if (t === 'weight') {
+    const w = +$('fW').value/1000, h = +$('fH').value/1000, th = +$('fT').value/1000, d = +$('fD').value;
+    const kg = (w*h*th*d).toFixed(2);
+    text = `<b>Вес:</b> ≈ ${kg} кг`;
+  } else if (t === 'doors') {
+    const h = +$('fH').value;
+    let n = 2;
+    if (h > 900) n = 3;
+    if (h > 1600) n = 4;
+    if (h > 2100) n = 5;
+    text = `<b>Рекомендуемое кол-во петель:</b> ${n} шт<br><span class="muted">Ориентир для стандартных петель 35 мм. Всегда сверяй с инструкцией производителя!</span>`;
+  } else if (t === 'shelf') {
+    const w = +$('fW').value, th = +$('fT').value;
+    // very rough
+    let load = Math.round((th*th) / (w/100) * 8);
+    text = `<b>Ориентировочная нагрузка:</b> ≈ ${load} кг равномерно<br><span class="muted">Грубый расчёт. Для точных данных — таблицы производителя плиты.</span>`;
+  }
+  $('furnResult').innerHTML = text;
+  $('furnResult').style.display = 'block';
+  addHistory('Меб. расчёт: ' + text.replace(/<[^>]+>/g,' '));
+}
+
+/* ========== PRO: CUT ========== */
+function calcCut() {
+  const sw = +$('sheetW').value, sh = +$('sheetH').value;
+  const pw = +$('partW').value, ph = +$('partH').value;
+  const k = +$('kerf').value;
+  const cols = Math.floor((sw + k) / (pw + k));
+  const rows = Math.floor((sh + k) / (ph + k));
+  const total = cols * rows;
+  const used = total * (pw/1000) * (ph/1000);
+  const sheet = (sw/1000)*(sh/1000);
+  const waste = ((1 - used/sheet)*100).toFixed(1);
+  $('cutResult').innerHTML = `<b>Влезает:</b> ${total} шт (${cols} × ${rows})<br>
+    <b>Использование площади:</b> ${(used/sheet*100).toFixed(1)}%<br>
+    <b>Отход (примерно):</b> ${waste}%`;
+  $('cutResult').style.display = 'block';
+  addHistory(`Раскрой: ${total} шт из ${sw}×${sh}`);
+}
+
+/* ========== PRO: DRILL ========== */
+function calcDrill() {
+  const type = $('drillType').value;
+  const len = +$('drillLen').value;
+  let html = '';
+  if (type === 'hinge') {
+    // classic 35mm cup, distances from edges
+    const fromEdge = 100; // typical min
+    let positions = [];
+    if (len <= 900) {
+      positions = [Math.max(80, fromEdge), len - Math.max(80, fromEdge)];
+    } else if (len <= 1600) {
+      positions = [100, len/2, len-100];
+    } else {
+      positions = [100, len*0.33, len*0.66, len-100];
+    }
+    html = `<b>Разметка под петли (чашка 35 мм):</b><br>
+      От края до центра чашки: обычно 21–22 мм (смотри инструкцию BLUM!)<br>
+      <b>По высоте фасада:</b> ${positions.map(p => Math.round(p)+' мм').join(' · ')}<br>
+      <span class="muted">Это ориентир. Всегда сверяй с монтажной инструкцией конкретной петли.</span>`;
+  } else if (type === 'slide') {
+    html = `<b>Направляющие ящиков:</b><br>
+      • Отступ от дна корпуса до оси направляющей — по инструкции (часто 9–13 мм для скрытых)<br>
+      • Длина направляющей ≈ глубина ящика − 10…30 мм<br>
+      • Для TANDEM / LEGRABOX — используй шаблон BLUM<br>
+      <span class="muted">Точные размеры только из каталога производителя.</span>`;
+  } else if (type === 'confirm') {
+    html = `<b>Конфирматы (обычно 7×50 или 7×70):</b><br>
+      • Сверло под тело — 4.5–5 мм, под головку — 7 мм<br>
+      • От края детали до оси отверстия ≈ 8–10 мм (для 16 мм плиты)<br>
+      • Шаг между конфирматами — 100–150 мм на длинных сторонах`;
+  } else if (type === 'handle') {
+    html = `<b>Ручки:</b><br>
+      • Стандартное расстояние между отверстиями: 96, 128, 160, 192, 224, 256, 320 мм<br>
+      • Высота установки на фасаде — по дизайну (часто 30–50 мм от края)<br>
+      • Симметрия — наш друг.`;
+  }
+  $('drillResult').innerHTML = html;
+  $('drillResult').style.display = 'block';
+}
+
+/* ========== TEMPLATES ========== */
+function saveTemplate() {
+  const n = $('tplName').value.trim();
+  const d = $('tplDesc').value.trim();
+  if (!n) return alert('Введи название');
+  templates.unshift({n, d});
+  localStorage.setItem('mw_tpl', JSON.stringify(templates));
+  $('tplName').value = '';
+  $('tplDesc').value = '';
+  renderTemplates();
+}
+function renderTemplates() {
+  const box = $('tplList');
+  if (!templates.length) { box.innerHTML = '<p class="muted">Пока пусто. Сохрани свой первый шаблон!</p>'; return; }
+  box.innerHTML = templates.map((t,i) => `
+    <div class="listitem">
+      <div><b>${t.n}</b><br><span class="muted">${t.d||''}</span></div>
+      <button class="del" onclick="delTpl(${i})">✕</button>
+    </div>`).join('');
+}
+function delTpl(i) {
+  templates.splice(i,1);
+  localStorage.setItem('mw_tpl', JSON.stringify(templates));
+  renderTemplates();
+}
+
+/* ========== HISTORY ========== */
+function renderHistory() {
+  const box = $('histList');
+  if (!history.length) { box.innerHTML = '<p class="muted">История пуста</p>'; return; }
+  box.innerHTML = history.map(h => `<div class="listitem"><div>${h.t}<br><span class="muted">${h.d}</span></div></div>`).join('');
+}
+function clearHistory() {
+  history = [];
+  localStorage.setItem('mw_hist','[]');
+  renderHistory();
+}
+
+/* ========== CLIPPY ========== */
+function askClippy() {
+  const q = $('chatInput').value.trim();
+  if (!q) return;
+  const box = $('chatBox');
+  box.innerHTML += `<div class="chatline user">${escapeHtml(q)}</div>`;
+  $('chatInput').value = '';
+  // simple keyword answers
+  let ans = 'Пока я без полноценного ИИ. Но вот что могу сказать: всегда проверяй инструкцию производителя фурнитуры перед засверливанием. Если вопрос про петли, направляющие или раскрой — зайди в «Справочник» или «Присадки».';
+  const ql = q.toLowerCase();
+  if (ql.includes('петл')) ans = 'Для большинства петель BLUM CLIP top чашка 35 мм, ось на 21–22 мм от края. Количество петель зависит от высоты фасада: до 900 мм — 2 шт, до 1600 — 3, выше — 4+. Смотри точную схему в каталоге BLUM.';
+  else if (ql.includes('направляющ') || ql.includes('ящик')) ans = 'Для скрытых направляющих (TANDEM, LEGRABOX) обязательно используй шаблон или кондуктор. Отступ от дна и глубина — строго по инструкции BLUM/Hettich. Не угадывай!';
+  else if (ql.includes('кромк')) ans = 'Кромка 0.4 мм — для невидимых торцов, 2 мм — для фасадов и столешниц. Припуск на кромление обычно 1–2 мм на сторону, потом фрезеруют заподлицо.';
+  else if (ql.includes('лдсп') || ql.includes('плит')) ans = 'Стандартные форматы ЛДСП: 2800×2070, 2750×1830 и др. Толщина 16 и 18 мм — самые ходовые. Плотность примерно 650–750 кг/м³.';
+  else if (ql.includes('привет') || ql.includes('здрав')) ans = 'Здорово, мастер! Чем помочь — расчётом, присадкой или ссылкой на инструкцию?';
+  else if (ql.includes('вау')) ans = 'ВАУ! 🔊 Я тоже так умею (почти).';
+  setTimeout(() => {
+    box.innerHTML += `<div class="chatline bot">📎 ${ans}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 400);
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* ========== PRINT / SHARE ========== */
+function doPrint() {
+  const title = $('printTitle').value;
+  const body = $('printBody').value;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>
+    <style>body{font-family:Arial,sans-serif;padding:18mm;color:#111}h1{font-size:18pt}pre{white-space:pre-wrap;font:13pt Arial;border:1px solid #777;padding:12px;min-height:120px}footer{margin-top:20mm;font-size:9pt;color:#555}</style></head>
+    <body><h1>${escapeHtml(title)}</h1><pre>${escapeHtml(body)}</pre><footer>МЕБЕЛЬЩИК · Lime Workshop · A4</footer></body></html>`;
+  if (window.MebelshikAndroid && MebelshikAndroid.printHtml) {
+    MebelshikAndroid.printHtml(html);
+  } else {
+    const w = window.open('','_blank');
+    if (!w) return alert('Разреши всплывающие окна');
+    w.document.write(html); w.document.close(); w.focus();
+    setTimeout(()=>w.print(), 400);
+  }
+}
+function doShare() {
+  const title = $('printTitle').value;
+  const text = title + '\n' + $('printBody').value;
+  if (window.MebelshikAndroid && MebelshikAndroid.shareText) {
+    MebelshikAndroid.shareText(title, text);
+  } else if (navigator.share) {
+    navigator.share({title, text}).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(text).then(()=>alert('Скопировано')).catch(()=>{});
+  }
+}
+
+/* ========== SETTINGS ========== */
+function saveSettings() {
+  settings.sound = $('soundOn').checked;
+  settings.tips = $('tipsOn').checked;
+  localStorage.setItem('mw_set', JSON.stringify(settings));
+}
+function loadSettings() {
+  $('soundOn').checked = settings.sound !== false;
+  $('tipsOn').checked = settings.tips !== false;
+}
+
+/* ========== INIT ========== */
+loadSettings();
+renderNav();
+renderHome();
+updateFurnForm();
+</script>
+</body>
+</html>
